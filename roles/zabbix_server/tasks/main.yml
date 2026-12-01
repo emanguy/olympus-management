@@ -13,5 +13,15 @@
       - zabbix-sql-scripts
       - zabbix-agent
       - postgresql-client-common
-      - postgresql-client-17
+
+- name: Install postgres apt repo
+  ansible.builtin.shell:
+    chdir: /usr/share/postgresql-common/pgdg/
+    cmd: ./apt.postgresql.org.sh
+    creates: /etc/apt/sources.list.d/pgdg.sources
+
+- name: Install postgres client
+  ansible.builtin.apt:
+    update_cache: true
+    name: postgresql-client-17
 
