@@ -12,3 +12,5 @@
       - zabbix-nginx-conf
       - zabbix-sql-scripts
       - zabbix-agent
+      - postgresql-client-common
+
