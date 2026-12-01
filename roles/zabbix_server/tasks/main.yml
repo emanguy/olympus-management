@@ -1,0 +1,14 @@
+- name: Download Zabbix APT repo package
+  ansible.builtin.apt:
+    deb: https://repo.zabbix.com/zabbix/8.0/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_8.0+ubuntu26.04_all.deb
+
+- name: Install Zabbix packages
+  ansible.builtin.apt:
+    update_cache: true
+    name:
+      - zabbix-server-pgsql
+      - zabbix-frontend-php
+      - php8.5-pgsql
+      - zabbix-nginx-conf
+      - zabbix-sql-scripts
+      - zabbix-agent

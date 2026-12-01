@@ -6,23 +6,31 @@
 
 - name: Create mealie user
   community.postgresql.postgresql_user:
-    name: mealie
-    password: '{{ postgres_users.mealie.password }}'
+    name: '{{ item.name }}'
+    password: '{{ item.password }}'
     login_user: emanguy
     login_password: '{{ postgres_users.emanguy.password }}'
     login_host: 127.0.0.1
     login_db: postgres
+  loop:
+    - name: mealie
+      password: '{{ postrges_users.mealie.password }}'
+    - name: zabbix
+      password: '{{ postgres_users.zabbix.password }}'
 
 - name: Create mealie db
   community.postgresql.postgresql_db:
-    name: mealie
-    owner: mealie
+    name: '{{ item }}'
+    owner: '{{ item }}'
     login_user: emanguy
     login_password: '{{ postgres_users.emanguy.password }}'
     login_host: 127.0.0.1
     maintenance_db: postgres
     encoding: UTF-8
     template: template0
+  loop:
+    - mealie
+    - zabbix
 
 - name: Update IP access file
   ansible.builtin.template:

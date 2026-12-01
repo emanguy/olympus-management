@@ -27,4 +27,8 @@
       ansible.builtin.include_role:
         name: docker
         tasks_from: home_assistant
-        
+
+- hosts: zabbix
+  roles:
+    - zabbix_server
+

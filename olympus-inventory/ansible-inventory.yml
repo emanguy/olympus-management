@@ -39,3 +39,5 @@ homelab:
           proxmox_vmid: 110
         hass:
           proxmox_vmid: 113
+        zabbix:
+          proxmox_vmid: 114

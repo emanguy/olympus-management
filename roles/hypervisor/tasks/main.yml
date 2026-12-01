@@ -125,6 +125,17 @@
         proto: udp
         log: nolog
 
+- name: Create Zabbix LXC
+  ansible.builtin.include_role:
+    name: proxmox_ent
+    tasks_from: lxc
+    defaults_from: lxc
+  vars:
+    proxmox_container_id: 114
+    proxmox_container_hostname: zabbix
+    proxmox_container_cpu_cores: 4
+    proxmox_container_memory_mb: 2048
+
         
 
 - name: Write reverse proxy config to appropriate caddy disk
