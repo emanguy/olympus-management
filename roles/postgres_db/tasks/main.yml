@@ -14,7 +14,7 @@
     login_db: postgres
   loop:
     - name: mealie
-      password: '{{ postrges_users.mealie.password }}'
+      password: '{{ postgres_users.mealie.password }}'
     - name: zabbix
       password: '{{ postgres_users.zabbix.password }}'
 
