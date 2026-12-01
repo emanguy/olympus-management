@@ -13,4 +13,5 @@
       - zabbix-sql-scripts
       - zabbix-agent
       - postgresql-client-common
+      - postgresql-client-17
 
