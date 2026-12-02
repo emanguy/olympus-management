@@ -17,6 +17,7 @@
       password: '{{ postgres_users.mealie.password }}'
     - name: zabbix
       password: '{{ postgres_users.zabbix.password }}'
+  no_log: true
 
 - name: Create mealie db
   community.postgresql.postgresql_db:
