@@ -17,7 +17,7 @@
 - name: Install postgres apt repo
   ansible.builtin.shell:
     chdir: /usr/share/postgresql-common/pgdg/
-    cmd: ./apt.postgresql.org.sh
+    cmd: echo "" | ./apt.postgresql.org.sh
     creates: /etc/apt/sources.list.d/pgdg.sources
 
 - name: Install postgres client
