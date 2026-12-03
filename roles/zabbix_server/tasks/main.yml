@@ -12,7 +12,7 @@
       - zabbix-nginx-conf
       - zabbix-sql-scripts
       - zabbix-agent
-      - python3-psycopg2
+      - postgresql-client-common
 
 - name: Install postgres apt repo
   ansible.builtin.shell:
