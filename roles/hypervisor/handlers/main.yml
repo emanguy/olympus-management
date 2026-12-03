@@ -8,3 +8,4 @@
     vmid: 102
     node: olympus
     state: restarted
+    force: true
