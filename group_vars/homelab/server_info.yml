@@ -40,7 +40,7 @@ servers:
     internal_hostname: docker.olympuslan.local
     vm_port: 2283
   homelable:
-    hostname: monitoring.evanrittenhou.se
+    hostname: lab.evanrittenhou.se
     internal_hostname: homelable.olympuslan.local
     vm_port: 3000
   nextcloud:
@@ -102,6 +102,10 @@ servers:
     vm_port: 10000
     vm_wss_port: 10001
     no_generate_caddy: true
+  zabbix:
+    hostname: monitoring.evanrittenhou.se
+    internal_hostname: zabbix.olympuslan.local
+    vm_port: 8080
   mealie:
     hostname: recipes.evanrittenhou.se
     internal_hostname: docker.olympuslan.local

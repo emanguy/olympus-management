@@ -2,7 +2,7 @@
   ansible.builtin.apt:
     deb: https://repo.zabbix.com/zabbix/8.0/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_8.0+ubuntu26.04_all.deb
 
-- name: Install Zabbix packages
+- name: Install Zabbix and required packages
   ansible.builtin.apt:
     update_cache: true
     name:
@@ -12,16 +12,41 @@
       - zabbix-nginx-conf
       - zabbix-sql-scripts
       - zabbix-agent
-      - postgresql-client-common
+      - python3-psycopg2
 
-- name: Install postgres apt repo
-  ansible.builtin.shell:
-    chdir: /usr/share/postgresql-common/pgdg/
-    cmd: echo "" | ./apt.postgresql.org.sh
-    creates: /etc/apt/sources.list.d/pgdg.sources
+- name: Unzip initial SQL
+  community.general.decompress:
+    src: /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz
 
-- name: Install postgres client
-  ansible.builtin.apt:
-    update_cache: true
-    name: postgresql-client-17
+- name: Apply initial SQL to DB
+  community.postgresql.postgresql_script:
+    path: /usr/share/zabbix/sql-scripts/postgresql/server.sql
+    login_user: zabbix
+    login_password: '{{ postgres_users.zabbix.password }}'
+    login_hostname: '{{ servers.postgres.internal_hostname }}'
+
+- name: Set DB password in zabbix config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix.conf
+    regexp: 'DBPassword='
+    line: 'DBPassword={{ postgres_users.zabbix.password }}'
+  # notify:
+  #   - Restart Zabbix
+  #   - Restart Zabbix Agent
+
+- name: Uncomment listen line in NGINX config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/nginx.conf
+    regexp: '#\s+listen\s+8080'
+    line: '#        listen          8080;'
+  # notify:
+  #   - Restart NGINX
+
+- name: Uncomment server name line in NGINX config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/nginx.conf
+    regexp: '#\s+server_name\s+example.com'
+    line: '#        server_name      {{ servers.zabbix.hostname }};'
+  # notify:
+  #   - Restart NGINX
 
