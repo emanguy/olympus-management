@@ -23,7 +23,7 @@
     path: /usr/share/zabbix/sql-scripts/postgresql/server.sql
     login_user: zabbix
     login_password: '{{ postgres_users.zabbix.password }}'
-    login_hostname: '{{ servers.postgres.internal_hostname }}'
+    login_host: '{{ servers.postgres.internal_hostname }}'
 
 - name: Set DB password in zabbix config
   ansible.builtin.lineinfile:
