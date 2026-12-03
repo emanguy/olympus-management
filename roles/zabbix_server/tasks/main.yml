@@ -39,7 +39,7 @@
 
 - name: Set DB password in zabbix config
   ansible.builtin.lineinfile:
-    path: /etc/zabbix/zabbix.conf
+    path: /etc/zabbix/zabbix_server.conf
     regexp: 'DBPassword='
     line: 'DBPassword={{ postgres_users.zabbix.password }}'
   # notify:
