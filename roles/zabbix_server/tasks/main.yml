@@ -14,16 +14,28 @@
       - zabbix-agent
       - python3-psycopg2
 
-- name: Unzip initial SQL
-  community.general.decompress:
-    src: /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz
+- name: Install postgres apt repo
+  ansible.builtin.shell:
+    chdir: /usr/share/postgresql/common/pgdg/
+    cmd: echo "" | ./apt.postgresql.org.sh
+    creates: /etc/apt/sources.list.d/pgdg.sources
+
+- name: Install postgres client
+  ansible.builtin.apt:
+    update_cache: true
+    name: postgresql-client-17
+
+- name: Create pgpass file
+  ansible.builtin.template:
+    src: .pgpass.j2
+    dest: /root/.pgpass
+    mode: "600"
 
 - name: Apply initial SQL to DB
-  community.postgresql.postgresql_script:
-    path: /usr/share/zabbix/sql-scripts/postgresql/server.sql
-    login_user: zabbix
-    login_password: '{{ postgres_users.zabbix.password }}'
-    login_host: '{{ servers.postgres.internal_hostname }}'
+  ansible.builtin.shell:
+    chdir: /root/
+    cmd: 'zcat /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz | psql -U zabbix -w -h {{ servers.postgres.internal_hostname }} && touch /root/.sql-applied'
+    creates: /root/.sql-applied
 
 - name: Set DB password in zabbix config
   ansible.builtin.lineinfile:
