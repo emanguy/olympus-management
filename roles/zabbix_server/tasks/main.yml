@@ -42,23 +42,41 @@
     path: /etc/zabbix/zabbix_server.conf
     regexp: 'DBPassword='
     line: 'DBPassword={{ postgres_users.zabbix.password }}'
-  # notify:
-  #   - Restart Zabbix
-  #   - Restart Zabbix Agent
+  notify:
+    - Restart Zabbix
+
+- name: Set DB hostname in zabbix config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_server.conf
+    regexp: 'DBHost='
+    line: 'DBHost={{ servers.postgres.internal_hostname }}'
+  notify:
+    - Restart Zabbix
 
 - name: Uncomment listen line in NGINX config
   ansible.builtin.lineinfile:
     path: /etc/zabbix/nginx.conf
     regexp: '#\s+listen\s+8080'
-    line: '#        listen          8080;'
-  # notify:
-  #   - Restart NGINX
+    line: '         listen           8080;'
+  notify:
+    - Restart NGINX
 
 - name: Uncomment server name line in NGINX config
   ansible.builtin.lineinfile:
     path: /etc/zabbix/nginx.conf
     regexp: '#\s+server_name\s+example.com'
-    line: '#        server_name      {{ servers.zabbix.hostname }};'
-  # notify:
-  #   - Restart NGINX
+    line: '         server_name      {{ servers.zabbix.hostname }};'
+  notify:
+    - Restart NGINX
+
+- name: Make sure services are started
+  ansible.builtin.service:
+    name: '{{ item }}'
+    state: started
+    enabled: true
+  loop:
+    - zabbix-server
+    - zabbix-agent
+    - nginx
+    - php8.5-fpm
 

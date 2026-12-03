@@ -136,7 +136,21 @@
     proxmox_container_cpu_cores: 4
     proxmox_container_memory_mb: 2048
 
-        
+- name: Configure Zabbix firewall
+  community.proxmox.proxmox_firewall:
+    level: vm
+    vmid: 114
+    rules:
+      - comment: Accept HTTP traffic from internal network
+        pos: 0
+        enable: true
+        type: in
+        action: ACCEPT
+        source: dc/internal-network
+        dport: '{{ servers.zabbix.vm_port }}'
+        proto: tcp
+        log: nolog
+
 
 - name: Write reverse proxy config to appropriate caddy disk
   ansible.builtin.template:

@@ -1,0 +1,12 @@
+- name: Restart NGINX
+  ansible.builtin.service:
+    name: '{{ item }}'
+    state: restarted
+  loop:
+    - php8.5-fpm
+    - nginx
+
+- name: Restart Zabbix
+  ansible.builtin.service:
+    name: zabbix-server
+    state: restarted
