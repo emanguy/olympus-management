@@ -1,0 +1,44 @@
+# Install the Zabbix agent on a VM and connect it to the main Zabbix server
+#
+# Parameters:
+# - zabbix_agent_plugin_packages (optional) - List of additional APT packages to
+#     install (zabbix agent plugins)
+
+- name: Download Zabbix APT repo package
+  ansible.builtin.apt:
+    deb: https://repo.zabbix.com/zabbix/8.0/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_8.0+ubuntu26.04_all.deb
+
+- name: Install zabbix agent package
+  ansible.builtin.apt:
+    update_cache: true
+    name: zabbix-agent2
+
+- name: Install additional plugin packages
+  when: zabbix_agent_plugin_packages | length > 0
+  ansible.builtin.apt:
+    name: '{{ zabbix_agent_plugin_packages }}'
+
+- name: Set server hostname in config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: '^Server=127\.0\.0\.1'
+    line: 'Server={{ servers.zabbix.internal_hostname }}'
+  notify:
+    - Restart Agent
+
+- name: Set active check hostname in config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: '^ServerActive=127\.0\.0\.1'
+    line: 'ServerActive={{ servers.zabbix.internal_hostname }}'
+  notify:
+    - Restart Agent
+
+- name: Start agent
+  ansible.builtin.service:
+    name: zabbix-agent2
+    state: started
+    enabled: true
+
+
+

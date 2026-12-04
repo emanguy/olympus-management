@@ -150,6 +150,46 @@
         dport: '{{ servers.zabbix.vm_port }}'
         proto: tcp
         log: nolog
+      - comment: Accept agent active check traffic
+        pos: 1
+        enable: true
+        type: in
+        action: ACCEPT
+        source: dc/internal-network
+        dport: '{{ servers.zabbix.vm_agent_receive_port }}'
+        proto: tcp
+        log: nolog
+
+- name: Configure Zabbix Agent firewalls
+  loop:
+    - 103
+  block:
+    - name: 'Read current firewall rules for VM {{ item }}'
+      community.proxmox.proxmox_firewall_info:
+        level: vm
+        vmid: '{{ item }}'
+      register:
+        target_rule_pos: >-
+          (_task.result.firewall_rules 
+            | selectattr('comment', 'equalTo', 'Zabbix Agent Port') 
+            | first 
+            | default({ 'pos': _task.result.firewall_rules | length })
+          )['pos']
+
+    - name: 'Create/edit agent firewall rule on VM {{ item }}'
+      community.proxmox.proxmox_filewall:
+        level: vm
+        vmid: '{{ item }}'
+        rules:
+          - comment: Zabbix Agent Port
+            pos: '{{ target_rule_pos }}'
+            enable: true
+            type: in
+            action: ACCEPT
+            source: dc/internal-network
+            dport: '{{ servers.zabbix.vm_agent_read_port }}'
+            proto: tcp
+            log: nolog
 
 
 - name: Write reverse proxy config to appropriate caddy disk

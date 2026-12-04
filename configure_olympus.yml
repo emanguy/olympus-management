@@ -32,3 +32,8 @@
   roles:
     - zabbix_server
 
+- hosts:
+    - docker
+  roles:
+    - zabbix_agent
+

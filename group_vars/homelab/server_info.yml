@@ -106,6 +106,10 @@ servers:
     hostname: monitoring.evanrittenhou.se
     internal_hostname: zabbix.olympuslan.local
     vm_port: 8080
+    # Port on remote VMs where the server can reach out to read metrics
+    vm_agent_read_port: 10050
+    # Port on the server where agents can actively send data
+    vm_agent_receive_port: 10051
   mealie:
     hostname: recipes.evanrittenhou.se
     internal_hostname: docker.olympuslan.local
