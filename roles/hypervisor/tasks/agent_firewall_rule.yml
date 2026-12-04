@@ -7,11 +7,13 @@
 - name: 'Register target position'
   ansible.builtin.set_fact:
     target_rule_pos: >-
-      (firewall_result.firewall_rules 
-        | selectattr('comment', 'equalTo', 'Zabbix Agent Port') 
-        | first 
-        | default({ 'pos': firewall_result.firewall_rules | length | string })
-      )['pos']
+      {{
+        (firewall_result.firewall_rules 
+          | selectattr('comment', 'equalTo', 'Zabbix Agent Port') 
+          | first 
+          | default({ 'pos': firewall_result.firewall_rules | length })
+        )['pos']
+      }}
 
 - name: 'Create/edit agent firewall rule on VM {{ proxmox_vm }}'
   community.proxmox.proxmox_firewall:
