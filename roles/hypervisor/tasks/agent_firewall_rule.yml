@@ -14,7 +14,7 @@
       )['pos']
 
 - name: 'Create/edit agent firewall rule on VM {{ proxmox_vm }}'
-  community.proxmox.proxmox_filewall:
+  community.proxmox.proxmox_firewall:
     level: vm
     vmid: '{{ proxmox_vm }}'
     rules:
