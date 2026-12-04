@@ -9,7 +9,7 @@
     target_rule_pos: >-
       {{
         (firewall_result.firewall_rules 
-          | selectattr('comment', 'equalTo', 'Zabbix Agent Port') 
+          | selectattr('comment', 'equalto', 'Zabbix Agent Port') 
           | first 
           | default({ 'pos': firewall_result.firewall_rules | length })
         )['pos']
