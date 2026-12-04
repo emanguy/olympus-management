@@ -10,7 +10,7 @@
       (firewall_result.firewall_rules 
         | selectattr('comment', 'equalTo', 'Zabbix Agent Port') 
         | first 
-        | default({ 'pos': firewall_result.firewall_rules | length })
+        | default({ 'pos': firewall_result.firewall_rules | length | string })
       )['pos']
 
 - name: 'Create/edit agent firewall rule on VM {{ proxmox_vm }}'
