@@ -11,12 +11,22 @@
       - php8.5-pgsql
       - zabbix-nginx-conf
       - zabbix-sql-scripts
-      - zabbix-agent
+      - zabbix-agent2
       - postgresql-client-common
 
 - name: Generate locale
   community.general.locale_gen:
     name: en_US.UTF-8
+
+- name: Stop old agent
+  ansible.builtin.service:
+    name: zabbix-agent
+    state: stopped
+
+- name: Remove old agent
+  ansible.builtin.apt:
+    name: zabbix-agent
+    state: absent
 
 - name: Install postgres apt repo
   ansible.builtin.shell:
@@ -80,7 +90,7 @@
     enabled: true
   loop:
     - zabbix-server
-    - zabbix-agent
+    - zabbix-agent2
     - nginx
     - php8.5-fpm
 
