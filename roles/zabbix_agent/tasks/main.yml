@@ -34,6 +34,12 @@
   notify:
     - Restart Agent
 
+- name: Set host metadata in config
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: 'HostMetadata='
+    line: 'HostMetadata={{ zabbix_agent_hostmeta | default("pve-lxc") }}'
+
 - name: Start agent
   ansible.builtin.service:
     name: zabbix-agent2
