@@ -31,12 +31,26 @@ homelab:
             6635326537396531350a653466636661633361633633663064323738356562383431663662393265
             3333
       hosts:
+        dns:
+          proxmox_vmid: 101
         docker:
           proxmox_vmid: 103
         postgres:
           proxmox_vmid: 104
+        jellyfin:
+          proxmox_vmid: 106
+        foundry:
+          proxmox_vmid: 107
+        mdns_proxy:
+          proxmox_vmid: 108
+        nextcloud:
+          proxmox_vmid: 109
         windmill:
           proxmox_vmid: 110
+        mail:
+          promxox_vmid: 111
+        nfs_sharing:
+          proxmox_vmid: 112
         hass:
           proxmox_vmid: 113
         zabbix:

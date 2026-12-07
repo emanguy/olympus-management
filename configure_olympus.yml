@@ -34,10 +34,24 @@
 
 - hosts:
     - docker
+    - nextcloud
+    - windmill
+    - hass
   roles:
     - role: zabbix_agent
       vars:
         zabbix_agent_hostmeta: pve-lxc docker
         zabbix_agent_allowable_scripts:
           - docker system prune -f
+
+- hosts:
+    - dns
+    - postgres
+    - jellyfin
+    - foundry
+    - mdns_proxy
+    - mail
+    - nfs_sharing
+  roles:
+    - zabbix_agent
 

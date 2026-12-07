@@ -162,7 +162,17 @@
 
 - name: Configure Zabbix Agent firewalls
   loop:
+    - 101
     - 103
+    - 104
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+    - 111
+    - 112
+    - 113
   ansible.builtin.include_tasks: agent_firewall_rule.yml
   loop_control:
     loop_var: proxmox_vm
