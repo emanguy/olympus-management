@@ -18,6 +18,19 @@
   ansible.builtin.apt:
     name: '{{ zabbix_agent_plugin_packages }}'
 
+- name: Get groups on server
+  ansible.builtin.getent:
+    database: group
+
+- name: Add Zabbix user to docker group for metrics
+  ansible.builtin.user:
+    name: zabbix
+    groups: docker
+    append: true
+  when: '"docker" in ansible_facts.getent_group'
+  notify:
+    - Restart Agent
+
 - name: Set server hostname in config
   ansible.builtin.lineinfile:
     path: /etc/zabbix/zabbix_agent2.conf
