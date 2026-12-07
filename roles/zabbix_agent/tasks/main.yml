@@ -42,6 +42,12 @@
   notify:
     - Restart Agent
 
+- name: Comment out default hostname config option
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: 'Hostname=Zabbix server'
+    line: '# Hostname=Zabbix server'
+
 - name: Start agent
   ansible.builtin.service:
     name: zabbix-agent2
