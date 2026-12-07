@@ -55,6 +55,17 @@
   notify:
     - Restart Agent
 
+- name: Add allowable agent scripts
+  when: '{{ zabbix_agent_allowable_scripts | length > 0 }}'
+  ansible.builtin.blockinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    block: |
+      {% for script in zabbix_agent_allowable_scripts%}
+      AllowKey=system.run[{{ script }},*]
+      {% endfor %}
+  notify:
+    - Restart Agent
+
 - name: Comment out default hostname config option
   ansible.builtin.lineinfile:
     path: /etc/zabbix/zabbix_agent2.conf

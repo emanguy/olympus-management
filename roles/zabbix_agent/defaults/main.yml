@@ -1,1 +1,2 @@
 zabbix_agent_plugin_packages: []
+zabbix_agent_allowable_scripts: []
