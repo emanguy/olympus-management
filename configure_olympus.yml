@@ -35,5 +35,7 @@
 - hosts:
     - docker
   roles:
-    - zabbix_agent
+    - role: zabbix_agent
+      vars:
+        zabbix_agent_hostmeta: pve-lxc docker
 
