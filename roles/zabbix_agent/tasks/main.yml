@@ -56,7 +56,7 @@
     - Restart Agent
 
 - name: Add allowable agent scripts
-  when: '{{ zabbix_agent_allowable_scripts | length > 0 }}'
+  when: 'zabbix_agent_allowable_scripts | length > 0'
   ansible.builtin.blockinfile:
     path: /etc/zabbix/zabbix_agent2.conf
     block: |
