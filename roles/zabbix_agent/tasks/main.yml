@@ -39,6 +39,8 @@
     path: /etc/zabbix/zabbix_agent2.conf
     regexp: 'HostMetadata='
     line: 'HostMetadata={{ zabbix_agent_hostmeta | default("pve-lxc") }}'
+  notify:
+    - Restart Agent
 
 - name: Start agent
   ansible.builtin.service:
