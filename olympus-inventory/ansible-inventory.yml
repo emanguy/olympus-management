@@ -48,7 +48,7 @@ homelab:
         windmill:
           proxmox_vmid: 110
         mail:
-          promxox_vmid: 111
+          proxmox_vmid: 111
         nfs_sharing:
           proxmox_vmid: 112
         hass:
