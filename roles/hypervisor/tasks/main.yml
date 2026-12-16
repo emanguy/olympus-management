@@ -115,12 +115,12 @@
         dport: 5353
         proto: udp
         log: nolog
-      - comment: Accept mdns traffic on iot network
+      - comment: Accept mdns traffic on server network
         pos: 2
         enable: true
         type: in
         action: ACCEPT
-        source: dc/home-iot-net
+        source: dc/home-server-net
         dport: 5353
         proto: udp
         log: nolog
