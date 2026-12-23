@@ -4,9 +4,9 @@
     vmid: '{{ proxmox_vm }}'
   register: firewall_result
 
-- name: 'Register target position'
+- name: Select existing firewall rule
   ansible.builtin.set_fact:
-    target_rule_pos: >-
+    target_rule: >-
       {{
         (firewall_result.firewall_rules 
           | selectattr('comment', 'equalto', 'Zabbix Agent Port') 
@@ -15,17 +15,29 @@
         )['pos']
       }}
 
-- name: 'Create/edit agent firewall rule on VM {{ proxmox_vm }}'
-  community.proxmox.proxmox_firewall:
-    level: vm
-    vmid: '{{ proxmox_vm }}'
-    rules:
-      - comment: Zabbix Agent Port
-        pos: '{{ target_rule_pos }}'
-        enable: true
-        type: in
-        action: ACCEPT
-        source: dc/internal-network
-        dport: '{{ servers.zabbix.vm_agent_read_port }}'
-        proto: tcp
-        log: nolog
+- name: 'Register target position'
+  ansible.builtin.set_fact:
+    target_rule_pos: "{{ target_rule['pos'] }}"
+
+- name: 'Print selected rule ({{ proxmox_vm }})'
+  ansible.builtin.debug:
+    var: target_rule
+
+- name: 'Print selected rule position ({{ proxmox_vm }})'
+  ansible.builtin.debug:
+    var: target_rule_pos
+
+# - name: 'Create/edit agent firewall rule on VM {{ proxmox_vm }}'
+#   community.proxmox.proxmox_firewall:
+#     level: vm
+#     vmid: '{{ proxmox_vm }}'
+#     rules:
+#       - comment: Zabbix Agent Port
+#         pos: '{{ target_rule_pos }}'
+#         enable: true
+#         type: in
+#         action: ACCEPT
+#         source: dc/internal-network
+#         dport: '{{ servers.zabbix.vm_agent_read_port }}'
+#         proto: tcp
+#         log: nolog
