@@ -12,7 +12,7 @@
           | selectattr('comment', 'equalto', 'Zabbix Agent Port') 
           | first 
           | default({ 'pos': firewall_result.firewall_rules | length })
-        )['pos']
+        )
       }}
 
 - name: 'Register target position'
