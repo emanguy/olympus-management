@@ -6,7 +6,7 @@
 
 - name: Select existing firewall rule
   ansible.builtin.set_fact:
-    target_rule: >-
+    target_rule_pos: >-
       {{
         (firewall_result.firewall_rules 
           | selectattr('comment', 'defined')
